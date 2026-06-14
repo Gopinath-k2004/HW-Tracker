@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Health Colors: Emerald Green Palette */
+  --color-health-50: #ecfdf5;
+  --color-health-100: #d1fae5;
+  --color-health-200: #a7f3d0;
+  --color-health-300: #6ee7b7;
+  --color-health-400: #34d399;
+  --color-health-500: #10b981;
+  --color-health-600: #059669;
+  --color-health-700: #047857;
+  --color-health-800: #065f46;
+  --color-health-900: #064e3b;
+  --color-health-950: #022c22;
+
+  /* Wealth Colors: Royal Blue Palette */
+  --color-wealth-50: #eff6ff;
+  --color-wealth-100: #dbeafe;
+  --color-wealth-200: #bfdbfe;
+  --color-wealth-300: #93c5fd;
+  --color-wealth-400: #60a5fa;
+  --color-wealth-500: #3b82f6;
+  --color-wealth-600: #2563eb;
+  --color-wealth-700: #1d4ed8;
+  --color-wealth-800: #1e40af;
+  --color-wealth-900: #1e3a8a;
+  --color-wealth-950: #172554;
+
+  /* Centralized Theme Overrides (Mapped to existing slate classes) */
+  --color-slate-50: #FAFAF7; /* Light BG */
+  --color-slate-100: #F1F5F9; 
+  --color-slate-200: #E5E7EB; /* Light Border */
+  --color-slate-300: #CBD5E1;
+  --color-slate-400: #94A3B8; /* Dark Secondary Text */
+  --color-slate-500: #64748B; /* Light Secondary Text */
+  --color-slate-600: #475569;
+  --color-slate-700: #2A3A5A; /* Dark Border */
+  --color-slate-800: #1C2541; /* Dark Card BG */
+  --color-slate-900: #0B132B; /* Dark BG & Light Primary Text */
+  --color-slate-950: #040914; 
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased transition-colors duration-300;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .dark body {
+    @apply bg-slate-900 text-slate-50;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 rounded-full dark:bg-slate-700;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400 dark:bg-slate-600;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/90 dark:bg-slate-800/90 backdrop-blur-xl border border-slate-200 dark:border-slate-700 shadow-sm transition-all;
+  }
+
+  .glass-card {
+    @apply bg-white dark:bg-slate-800 rounded-[16px] shadow-[0_4px_20px_rgb(0,0,0,0.04)] dark:shadow-[0_4px_20px_rgb(0,0,0,0.2)] border border-slate-200 dark:border-slate-700 transition-all duration-300 hover:shadow-lg dark:hover:border-slate-600 hover:-translate-y-1;
+  }
+}
